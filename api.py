@@ -5,7 +5,8 @@ from schemas import CustomerData
 from typing import List
 
 app=FastAPI(title= "Customer Campaign Response API")
-model=joblib.load('models/customer_response_model.pkl')
+import os
+model = joblib.load(os.path.join(os.path.dirname(__file__), 'models', 'customer_response_model.pkl'))
 
 @app.get('/')
 def home():
